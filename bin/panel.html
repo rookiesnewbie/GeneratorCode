@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>科技感四角角标面板</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at 50% 0%, #0a2a4a 0%, #050d1a 60%, #01040a 100%);
+      color: #cfe9ff;
+      padding: 40px 24px;
+      min-height: 100vh;
+    }
+
+    .page-title {
+      text-align: center;
+      font-size: 22px;
+      letter-spacing: 4px;
+      color: #00d4ff;
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    .page-subtitle {
+      text-align: center;
+      font-size: 13px;
+      color: #5f8bb0;
+      letter-spacing: 1px;
+      margin-bottom: 32px;
+    }
+
+    /* 布局容器 */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ===== 核心：面板样式 ===== */
+    .panel {
+      /* 可调变量 */
+      --corner-color: #00d4ff;
+      --corner-size: 16px;
+      --corner-width: 2px;
+
+      background-color: rgba(10, 40, 80, 0.5);
+
+      /* 8 层线性渐变，每层是一条纯色细线 */
+      background-image:
+        linear-gradient(var(--corner-color), var(--corner-color)), /* 1 左上 横 */
+        linear-gradient(var(--corner-color), var(--corner-color)), /* 2 左上 竖 */
+        linear-gradient(var(--corner-color), var(--corner-color)), /* 3 右上 横 */
+        linear-gradient(var(--corner-color), var(--corner-color)), /* 4 右上 竖 */
+        linear-gradient(var(--corner-color), var(--corner-color)), /* 5 右下 横 */
+        linear-gradient(var(--corner-color), var(--corner-color)), /* 6 右下 竖 */
+        linear-gradient(var(--corner-color), var(--corner-color)), /* 7 左下 横 */
+        linear-gradient(var(--corner-color), var(--corner-color)); /* 8 左下 竖 */
+
+      background-repeat: no-repeat;
+
+      background-size:
+        var(--corner-size) var(--corner-width),
+        var(--corner-width) var(--corner-size),
+        var(--corner-size) var(--corner-width),
+        var(--corner-width) var(--corner-size),
+        var(--corner-size) var(--corner-width),
+        var(--corner-width) var(--corner-size),
+        var(--corner-size) var(--corner-width),
+        var(--corner-width) var(--corner-size);
+
+      background-position:
+        0 0,          /* 左上 横 */
+        0 0,          /* 左上 竖 */
+        100% 0,       /* 右上 横 */
+        100% 0,       /* 右上 竖 */
+        100% 100%,    /* 右下 横 */
+        100% 100%,    /* 右下 竖 */
+        0 100%,       /* 左下 横 */
+        0 100%;       /* 左下 竖 */
+
+      border: 1px solid rgba(0, 180, 255, 0.25);
+      border-radius: 0;
+      padding: 16px;
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+    }
+
+    /* 面板内容样式 */
+    .panel-title {
+      font-size: 15px;
+      color: #7fe3ff;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(0, 180, 255, 0.25);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-title::before {
+      content: "";
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      background: #00d4ff;
+      box-shadow: 0 0 8px #00d4ff;
+    }
+
+    .panel-body {
+      font-size: 13px;
+      line-height: 1.8;
+      color: #9fc4e0;
+    }
+
+    .panel-body .value {
+      color: #00d4ff;
+      font-weight: 600;
+    }
+
+    /* 面板内的小数据列表 */
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(0, 180, 255, 0.08);
+    }
+
+    .stat-row:last-child {
+      border-bottom: none;
+    }
+
+    .stat-label {
+      color: #6f9cbd;
+    }
+
+    .stat-value {
+      color: #00d4ff;
+      font-family: "Consolas", "Monaco", monospace;
+    }
+
+    /* 不同尺寸/颜色的面板变体 */
+    .panel.big {
+      --corner-size: 24px;
+      --corner-width: 3px;
+    }
+
+    .panel.warn {
+      --corner-color: #ffb400;
+    }
+
+    .panel.warn .panel-title {
+      color: #ffd166;
+    }
+
+    .panel.warn .panel-title::before {
+      background: #ffb400;
+      box-shadow: 0 0 8px #ffb400;
+    }
+
+    .panel.danger {
+      --corner-color: #ff4d5e;
+    }
+
+    .panel.danger .panel-title {
+      color: #ff8a95;
+    }
+
+    .panel.danger .panel-title::before {
+      background: #ff4d5e;
+      box-shadow: 0 0 8px #ff4d5e;
+    }
+
+    /* 演示用：把一个大面板单独放一行 */
+    .panel-full {
+      grid-column: 1 / -1;
+    }
+  </style>
+</head>
+<body>
+  <h1 class="page-title">SYSTEM MONITOR</h1>
+  <p class="page-subtitle">纯 CSS 四角角标面板 · 无额外 HTML 元素</p>
+
+  <div class="grid">
+
+    <!-- 标准面板 -->
+    <div class="panel">
+      <div class="panel-title">面板 A · 标准</div>
+      <div class="panel-body">
+        使用 <span class="value">8 层 linear-gradient</span> 绘制四角 L 形角标。
+        面板本身具有半透明深蓝背景与毛玻璃效果。
+      </div>
+    </div>
+
+    <!-- 大角标面板 -->
+    <div class="panel big">
+      <div class="panel-title">面板 B · 大角标</div>
+      <div class="panel-body">
+        通过 CSS 变量 <span class="value">--corner-size</span> 调整角标长度，
+        <span class="value">--corner-width</span> 调整粗细。
+      </div>
+    </div>
+
+    <!-- 警告色 -->
+    <div class="panel warn">
+      <div class="panel-title">面板 C · 警告</div>
+      <div class="panel-body">
+        修改 <span class="value">--corner-color</span> 即可切换角标颜色，整体风格随主题变化。
+      </div>
+    </div>
+
+    <!-- 危险色 -->
+    <div class="panel danger">
+      <div class="panel-title">面板 D · 危险</div>
+      <div class="panel-body">
+        角标颜色为 <span class="value">#ff4d5e</span>，标题前缀点也同步变色。
+      </div>
+    </div>
+
+    <!-- 带数据列表面板，横跨整行 -->
+    <div class="panel panel-full">
+      <div class="panel-title">面板 E · 数据监控（整行）</div>
+      <div class="panel-body">
+        <div class="stat-row">
+          <span class="stat-label">CPU 使用率</span>
+          <span class="stat-value">37.2 %</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">内存占用</span>
+          <span class="stat-value">4.8 / 16 GB</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">网络吞吐</span>
+          <span class="stat-value">128.5 MB/s</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">运行状态</span>
+          <span class="stat-value">NORMAL</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
